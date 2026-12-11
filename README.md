@@ -56,8 +56,9 @@ python scripts/report.py --sweep results
 - Every run is evaluated 20 times. Each evaluation covers the same 10 unseen maps × 20 greedy episodes.
 
 **Compute:**
-- About 730 CPU run-hours in total, almost all of it DQN. One 10×10 DQN run takes about 6 hours.
-- Each run uses one CPU thread, so set `--jobs` to about the number of CPU threads you have. With 12 jobs, the full sweep takes about 2.5–3 days.
+- With 12 runs in parallel on a 16-thread CPU, the full sweep takes about 2.5–3 days. Almost all of that time is DQN.
+- One 10×10 DQN run takes about 6 hours.
+- Each run uses one CPU thread, so set `--jobs` to about the number of CPU threads you have.
 - Don't set `--timeout-min`, because it would kill the long 10×10 runs.
 
 **Pausing and resuming:**
